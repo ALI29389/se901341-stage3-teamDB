@@ -1,0 +1,131 @@
+/* Pitch Booking - simple style for all pages */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+    color: #222;
+}
+
+.topbar {
+    background: #e6e6e6;
+    border-bottom: 1px solid #999;
+    padding: 10px 20px;
+}
+
+.topbar a {
+    margin-left: 15px;
+    color: #222;
+}
+
+.topbar .right {
+    float: right;
+}
+
+.page {
+    background: white;
+    margin: 20px auto;
+    padding: 15px 25px 25px 25px;
+    max-width: 900px;
+    border: 1px solid #ccc;
+}
+
+.small {
+    max-width: 350px;
+}
+
+h2 {
+    margin-top: 5px;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+th, td {
+    border: 1px solid #999;
+    padding: 6px 10px;
+    text-align: center;
+}
+
+th {
+    background: #e6e6e6;
+}
+
+.grid td {
+    width: 130px;
+    height: 24px;
+}
+
+.grid td.time {
+    width: 70px;
+}
+
+.free {
+    background: white;
+}
+
+.booked {
+    background: #b3b3b3;
+    color: #333;
+}
+
+.past {
+    background: #eeeeee;
+    color: #999;
+}
+
+.info td {
+    border: none;
+    text-align: left;
+    padding: 4px 10px 4px 0;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input[type=text], input[type=password] {
+    width: 95%;
+    padding: 5px;
+}
+
+button, .button {
+    background: #eeeeee;
+    border: 1px solid #666;
+    padding: 5px 12px;
+    cursor: pointer;
+    color: #222;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.red {
+    background: #f8cecc;
+}
+
+.inline {
+    display: inline;
+}
+
+.error {
+    color: #c62828;
+}
+
+.success {
+    color: #2e7d32;
+}
+
+.note {
+    color: #555;
+    font-style: italic;
+    font-size: 13px;
+}
+
+.summary {
+    background: #fff2cc;
+    padding: 8px;
+    display: inline-block;
+}

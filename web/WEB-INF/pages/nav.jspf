@@ -1,0 +1,16 @@
+<%-- the top bar, we include it in all the pages --%>
+<%
+    model.User navUser = (model.User) session.getAttribute("user");
+%>
+<div class="topbar">
+    <b>Pitch Booking</b>
+<% if (navUser != null) { %>
+    <a href="pitches">Pitches</a>
+    <% if (navUser.isAdmin()) { %>
+    <a href="admin">Admin Page</a>
+    <% } else { %>
+    <a href="booking?action=my">My Bookings</a>
+    <% } %>
+    <span class="right"><%= navUser.getFullName() %> (<%= navUser.getRole() %>) | <a href="login?action=logout">Logout</a></span>
+<% } %>
+</div>
