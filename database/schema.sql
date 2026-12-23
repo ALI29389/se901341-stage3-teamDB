@@ -1,5 +1,5 @@
 -- Five-a-Side Football Pitch Booking System (Idea 10)
--- Team DB - Software Engineering 901341 - Stage 3
+-- Team DB - Software Engineering 901341 - Stage 4 (final)
 -- MySQL database with 4 tables (same as our Stage 2 ER Diagram)
 -- How to use: open phpMyAdmin (XAMPP) > Import > choose this file > Go
 
@@ -26,9 +26,10 @@ CREATE TABLE Pitches (
 );
 
 -- 3) Time_Slots: every slot is one hour
+--    start_time is UNIQUE so the same hour can't be added two times
 CREATE TABLE Time_Slots (
     slot_id    INT AUTO_INCREMENT PRIMARY KEY,
-    start_time TIME NOT NULL,
+    start_time TIME NOT NULL UNIQUE,
     end_time   TIME NOT NULL
 );
 
