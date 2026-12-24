@@ -1,6 +1,7 @@
 # Five-a-Side Football Pitch Booking System
 
-Software Engineering (901341) - Stage 3: Implementation and Testing
+Software Engineering (901341) - Final MVP (Stage 4)
+
 Al al-Bayt University - Team DB - Section S2 - Idea 10
 
 ## About the project
@@ -65,6 +66,59 @@ Or from the command line (if Maven is installed): `mvn test` and `mvn jetty:run`
 | omar | omar123 | Player |
 | ahmad | ahmad123 | Player |
 
+## User guide (short)
+
+### 1. Login (FR-1)
+
+- Open the website, the Login page opens first.
+- Write your username and password and press **Login**.
+- The Player goes to the Pitches page. The Admin goes to the Admin Page.
+- To go out press **Logout** in the top bar.
+
+### 2. See the pitches and the free hours (FR-2)
+
+- On the Pitches page choose the **Date** and the **Type** (All, Indoor or Outdoor) and press **Search**.
+- You see a table: the hours are the rows (4 PM to 11 PM) and the pitches are the columns.
+- White with **Book** = free hour. Gray **Booked** = someone booked it. **-** = the time already passed.
+- Pitches under maintenance are not shown.
+
+### 3. Book a pitch (FR-3)
+
+- Press **Book** on a free hour.
+- The Confirm Booking page shows the pitch, the date, the time and the price. Press **Confirm**.
+- You get the booking number. You pay at the pitch (no online payment).
+
+### 4. My Bookings: modify or cancel (FR-4)
+
+- Press **My Bookings** in the top bar to see all your bookings and their status.
+- **Modify**: choose a new date and a new time and press **Save**.
+- **Cancel**: press Cancel and then OK. The hour becomes free again for other players.
+- You can modify or cancel only before the booking time.
+
+### 5. Admin Page (FR-5)
+
+- **Pitches**: add a new pitch (name, type, price, status) and press **Save**. Press **Edit** to change a pitch or **Delete** to remove it.
+- A pitch that has bookings can't be deleted, set it to **Maintenance** instead.
+- **Bookings Report**: choose a date and press **Show**. You see the bookings of that day, the number of confirmed and cancelled bookings and the income.
+- The admin can cancel any booking from the report.
+- A player can't open the Admin Page, he gets **Access Denied**.
+
+### Main messages
+
+| Message | When |
+|---------|------|
+| Wrong username or password | wrong login |
+| Please enter your username and password | empty login fields |
+| Booking confirmed. Booking No. X | the booking is saved |
+| Sorry, this hour is already booked | someone took the hour first |
+| You can't book a time in the past | old date or hour |
+| This pitch is under maintenance | the pitch is closed |
+| The booking was modified / cancelled | modify or cancel worked |
+| You can't cancel a booking after its time | the booking time passed |
+| This pitch has bookings, so it can't be deleted | admin tries to delete a used pitch |
+| The price must be more than 0 | wrong price |
+| Access Denied | a player opens the admin page |
+
 ## Test cases
 
 | ID | Req. | What we test |
@@ -75,13 +129,14 @@ Or from the command line (if Maven is installed): `mvn test` and `mvn jetty:run`
 | TC-04 | FR-4 | modify to a free hour, modify to a booked hour, cancel, cancel someone else's booking |
 | TC-05 | FR-5 | add / edit / delete pitch, wrong price, player can't do admin actions, report |
 
+`MoreCasesTest` has more cases for TC-02, TC-04 and TC-05 (31 tests in total).
 The tests use fake DAO classes (data in memory), so they don't need MySQL.
 
 ## Team DB
 
-| Name | ID | Stage 3 work |
-|------|----|--------------|
+| Name | ID | Work |
+|------|----|------|
 | Ali Mohammad Sabri Abu Halateem (Leader) | 2300901051 | coordination, booking CRUD (FR-3, FR-4), GitHub and Moodle |
 | Adham Rabee Ahmad Al-Omari | 2200901229 | database (schema.sql), DAO classes, admin CRUD (FR-5) |
 | Yaseen Zaid Yaseen Al-Mahadeen | 2300901142 | test cases and unit tests (TC-01 to TC-05) |
-| Aseed Jamil Mohammad Hijazi | 2350901004 | login and search pages (FR-1, FR-2), README |
+| Aseed Jamil Mohammad Hijazi | 2350901004 | login and search pages (FR-1, FR-2), README and user guide |
